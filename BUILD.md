@@ -116,7 +116,7 @@ go build -o difftron ./cmd/difftron
 Build a Docker image:
 
 ```dockerfile
-FROM golang:1.21-alpine AS builder
+FROM golang:1.26-alpine AS builder
 WORKDIR /build
 COPY . .
 RUN go build -o difftron ./cmd/difftron

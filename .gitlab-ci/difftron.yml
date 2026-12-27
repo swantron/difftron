@@ -16,7 +16,7 @@
 #       DIFFTRON_FUNCTIONAL_COVERAGE: "functional-coverage.info"
 
 .difftron_template:
-  image: golang:1.21
+  image: golang:1.26
   stage: test
   before_script:
     - go mod download

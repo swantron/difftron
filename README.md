@@ -170,7 +170,7 @@ func ParseLCOV(filePath string) (map[string]map[int]int, error) {
 
 ### Prerequisites
 
-- Go 1.23 or later
+- Go 1.26 or later
 - Git (for testing git diff functionality)
 
 ### Setup
@@ -318,7 +318,7 @@ Difftron integrates seamlessly with GitLab CI/CD pipelines. See [GITLAB_CI.md](G
 ```yaml
 difftron-analysis:
   stage: test
-  image: golang:1.21
+  image: golang:1.26
   script:
     - go test -coverprofile=coverage.out ./...
     - ./bin/difftron ci --threshold 80 coverage.out

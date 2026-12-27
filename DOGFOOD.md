@@ -99,7 +99,7 @@ To add GitLab CI support, create `.gitlab-ci.yml`:
 
 ```yaml
 difftron:
-  image: golang:1.21
+  image: golang:1.26
   script:
     - go test -coverprofile=coverage.out ./...
     - go build -o bin/difftron ./cmd/difftron

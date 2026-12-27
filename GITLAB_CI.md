@@ -38,7 +38,7 @@ git commit -m "Add difftron binary to vendor"
 ```yaml
 difftron-analysis:
   stage: test
-  image: golang:1.21
+  image: golang:1.26
   script:
     - go test -coverprofile=coverage.out ./...
     - ./vendor/difftron/difftron ci --threshold 80 coverage.out
@@ -72,7 +72,7 @@ git commit -m "Add difftron source to vendor"
 ```yaml
 difftron-analysis:
   stage: test
-  image: golang:1.21
+  image: golang:1.26
   before_script:
     - cd vendor/difftron
     - go build -o ../bin/difftron ./cmd/difftron
@@ -127,7 +127,7 @@ difftron-analysis:
 ```yaml
 difftron-analysis:
   stage: test
-  image: golang:1.21
+  image: golang:1.26
   before_script:
     # Download and verify checksum
     - |
@@ -164,7 +164,7 @@ variables:
 # Run tests with coverage
 test-with-coverage:
   stage: test
-  image: golang:1.21
+  image: golang:1.26
   script:
     - go test -coverprofile=coverage.out ./...
   artifacts:
@@ -178,7 +178,7 @@ test-with-coverage:
 # Analyze coverage with Difftron
 difftron-analysis:
   stage: coverage
-  image: golang:1.21
+  image: golang:1.26
   dependencies:
     - test-with-coverage
   before_script:
@@ -217,7 +217,7 @@ variables:
 # Unit tests
 unit-tests:
   stage: test
-  image: golang:1.21
+  image: golang:1.26
   script:
     - go test -coverprofile=unit-coverage.out ./...
   artifacts:
@@ -252,7 +252,7 @@ functional-tests:
 # Holistic health analysis
 difftron-health:
   stage: health-analysis
-  image: golang:1.21
+  image: golang:1.26
   dependencies:
     - unit-tests
     - api-tests
